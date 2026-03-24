@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transit JSON to EDN</title>
+  <meta name="description" content="Convert Clojure Transit JSON into EDN and JSON equivalent output.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="background-glow" aria-hidden="true"></div>
+  <main class="app">
+    <header class="hero">
+      <p class="eyebrow">Transit Tool</p>
+      <h1>Transit JSON to EDN</h1>
+      <p class="subtitle">Paste Transit JSON and decode it to readable EDN. Optionally export a JS/JSON-friendly shape similar to <code>clj-&gt;js</code>.</p>
+    </header>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Input</h2>
+        <div>
+          <button id="load-file" type="button" class="ghost">Load file</button>
+          <button id="load-example" type="button" class="ghost">Load example</button>
+        </div>
+      </div>
+      <input id="file-input" type="file" accept=".json,.transit,.txt,application/json,text/plain" class="sr-only">
+      <label for="transit-input" class="sr-only">Transit JSON input</label>
+      <textarea id="transit-input" spellcheck="false" placeholder='["^ ","~:user/id",42,"~:user/name","Ada","~:roles",["~#set",["~:admin","~:editor"]]]'></textarea>
+      <div class="controls">
+        <label class="switch">
+          <input id="include-json" type="checkbox">
+          <span>Also generate JSON equivalent</span>
+        </label>
+        <button id="convert" type="button" class="primary">Convert</button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel outputs">
+      <div class="panel-head">
+        <h2>EDN output</h2>
+        <button id="copy-edn" type="button" class="ghost">Copy</button>
+      </div>
+      <pre id="edn-output" class="output" aria-label="EDN output"></pre>
+
+      <div id="json-block" class="json-block hidden">
+        <div class="panel-head top-space">
+          <h2>JSON equivalent</h2>
+          <button id="copy-json" type="button" class="ghost">Copy</button>
+        </div>
+        <pre id="json-output" class="output" aria-label="JSON equivalent output"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/transit-js@0.8.874/transit.js"></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
